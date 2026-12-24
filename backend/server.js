@@ -8,7 +8,7 @@ const jwt = require("jsonwebtoken");
 const { Pool } = require("pg");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Connect to the PostgreSQL database on Supabase
 const pool = new Pool({
@@ -525,8 +525,6 @@ app.get("/api/services", async (req, res) => {
 });
 
 // Start the server
-const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
   console.log("Server is running on port " + PORT);
 });
