@@ -27,7 +27,7 @@ document.getElementById("profileForm").addEventListener("submit", async (e) => {
   const availableFrom = document.getElementById("providerAvailableFrom").value;
 
   try {
-    const response = await fetch("http://localhost:5000/api/provider/profile", {
+    const response = await fetch("https://fixkaro-backend.onrender.com/api/provider/profile", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -54,7 +54,7 @@ async function loadBookings() {
   bookingsBox.innerHTML = "<p>Loading bookings...</p>";
 
   try {
-    const response = await fetch("http://localhost:5000/api/provider/bookings", {
+    const response = await fetch("https://fixkaro-backend.onrender.com/api/provider/bookings", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await response.json();
@@ -102,7 +102,7 @@ async function loadBookings() {
 // Accept, reject or complete a booking
 async function changeStatus(bookingId, status) {
   try {
-    const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}/status`, {
+    const response = await fetch(`https://fixkaro-backend.onrender.com/api/bookings/${bookingId}/status`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

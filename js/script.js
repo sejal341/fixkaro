@@ -34,7 +34,7 @@ async function loadServices() {
   servicesBox.innerHTML = "<p>Loading services...</p>";
 
   try {
-    const response = await fetch("http://localhost:5000/api/services");
+    const response = await fetch("https://fixkaro-backend.onrender.com/api/services");
     services = await response.json();
     showServices(services);
   } catch (error) {

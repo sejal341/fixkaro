@@ -21,7 +21,7 @@ async function loadMyBookings() {
   bookingsBox.innerHTML = "<p>Loading your bookings...</p>";
 
   try {
-    const response = await fetch("http://localhost:5000/api/my-bookings", {
+    const response = await fetch("https://fixkaro-backend.onrender.com/api/my-bookings", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await response.json();
@@ -74,7 +74,7 @@ async function saveReview(bookingId) {
   const reviewText = document.getElementById("review-" + bookingId).value.trim();
 
   try {
-    const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}/review`, {
+    const response = await fetch(`https://fixkaro-backend.onrender.com/api/bookings/${bookingId}/review`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -96,7 +96,7 @@ async function saveReview(bookingId) {
 // Delete a rating
 async function deleteReview(bookingId) {
   try {
-    const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}/review`, {
+    const response = await fetch(`https://fixkaro-backend.onrender.com/api/bookings/${bookingId}/review`, {
       method: "DELETE",
       headers: { "Authorization": "Bearer " + token }
     });

@@ -81,7 +81,7 @@ async function loadAdmin() {
   bookingsBox.innerHTML = "<p>Loading bookings...</p>";
 
   try {
-    const response = await fetch("http://localhost:5000/api/admin/overview", {
+    const response = await fetch("https://fixkaro-backend.onrender.com/api/admin/overview", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await response.json();
@@ -129,7 +129,7 @@ async function loadAdmin() {
 // Approve a pending provider
 async function approveProvider(userId) {
   try {
-    const response = await fetch(`http://localhost:5000/api/admin/users/${userId}/approve`, {
+    const response = await fetch(`https://fixkaro-backend.onrender.com/api/admin/users/${userId}/approve`, {
       method: "PATCH",
       headers: { "Authorization": "Bearer " + token }
     });
@@ -147,7 +147,7 @@ async function approveProvider(userId) {
 // Block or unblock a user
 async function toggleBlock(userId, blocked) {
   try {
-    const response = await fetch(`http://localhost:5000/api/admin/users/${userId}/block`, {
+    const response = await fetch(`https://fixkaro-backend.onrender.com/api/admin/users/${userId}/block`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

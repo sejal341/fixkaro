@@ -78,7 +78,7 @@ async function loadProviders() {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/providers?service=" + encodeURIComponent(service)
+      "https://fixkaro-backend.onrender.com/api/providers?service=" + encodeURIComponent(service)
     );
     const data = await response.json();
     providers = data.providers || [];
