@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — FixKaro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">FixKaro</a>
+  </header>
+
+  <main class="auth-box">
+    <h2>Create your account</h2>
+    <p>Join FixKaro and make home services easy</p>
+    <form id="signupForm">
+      <label>Full name</label>
+      <input type="text" id="signupName" placeholder="Enter your full name" required>
+      <label>Mobile number</label>
+      <input type="tel" id="signupPhone" placeholder="10-digit mobile number" required>
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="your@email.com" required>
+      <label>I am a</label>
+      <select id="signupRole">
+        <option value="customer">Customer — I need a service</option>
+        <option value="provider">Provider — I offer a service</option>
+      </select>
+      <label>Password</label>
+      <input type="password" id="signupPassword" placeholder="At least 6 characters" required>
+      <label>Confirm password</label>
+      <input type="password" id="signupConfirm" placeholder="Enter the same password again" required>
+      <button type="submit" class="submit-btn">Create Account</button>
+      <p id="signupMessage" class="message"></p>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — FixKaro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">FixKaro</a>
+  </header>
+
+  <main class="auth-box">
+    <h2>Welcome back</h2>
+    <p>Login to your account</p>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="your@email.com" required>
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+      <button type="submit" class="submit-btn">Login</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+    <p>Do not have an account? <a href="signup.html">Sign up</a></p>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>

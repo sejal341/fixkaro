@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — FixKaro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/provider.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">FixKaro</a>
+    <button id="logoutBtn" class="login-btn">Logout</button>
+  </header>
+
+  <main class="provider-box">
+    <h2>Admin Dashboard</h2>
+    <p>Total users: <strong id="totalUsers">0</strong> | Total bookings: <strong id="totalBookings">0</strong></p>
+    <p id="adminMessage" class="message"></p>
+
+    <div>
+      <button id="customersTab" class="accept-btn" onclick="showTab('customers')">Customers</button>
+      <button id="providersTab" class="accept-btn" onclick="showTab('providers')">Providers</button>
+      <button id="pendingTab" class="accept-btn" onclick="showTab('pending')">Pending Requests</button>
+      <button id="bookingsTab" class="accept-btn" onclick="showTab('bookings')">All Bookings</button>
+    </div>
+    <br>
+
+    <h3 id="usersTitle">Customers</h3>
+    <div id="usersList"></div>
+
+    <div id="bookingsSection" style="display:none">
+      <h3>All Bookings</h3>
+      <div id="adminBookingsList"></div>
+    </div>
+  </main>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

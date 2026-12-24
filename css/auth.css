@@ -1,0 +1,20 @@
+/* Design for login, signup and booking forms */
+.auth-box {
+   max-width: 420px; 
+   margin: 48px auto; 
+   background: #fff;
+    border: 1px solid #e5e7f0;
+     border-radius: 16px; 
+     padding: 32px; }
+.auth-box h2 { margin: 0 0 6px; }
+.auth-box p { color: #5a6070; }
+.auth-box label { display: block; margin: 16px 0 6px; font-weight: bold; font-size: 14px; }
+.auth-box input, .auth-box select { width: 100%; padding: 12px; border: 2px solid #d9dcea; border-radius: 10px; font-size: 15px; }
+.submit-btn { width: 100%; margin-top: 22px; background: #5b3df5; color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+.message { text-align: center; font-weight: bold; }
+.logo { text-decoration: none; }
+
+/* Design for phone screens */
+@media (max-width: 600px) {
+  .auth-box { margin: 24px 16px; padding: 24px 20px; }
+}

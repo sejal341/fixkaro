@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking — FixKaro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html" class="logo">FixKaro</a>
+  </header>
+
+  <main class="auth-box">
+    <h2>Book a Service</h2>
+    <div class="summary">
+      <span id="serviceName">Service</span>
+      <span id="servicePrice">Starting at ₹0</span>
+    </div>
+
+    <form id="bookingForm">
+      <label>Your name</label>
+      <input type="text" id="customerName" placeholder="Enter your name" required>
+      <label>Mobile number</label>
+      <input type="tel" id="customerPhone" placeholder="10-digit mobile number" required>
+      <label>Home address</label>
+      <textarea id="customerAddress" placeholder="Enter your complete address" required></textarea>
+      <label>Service date</label>
+      <input type="date" id="bookingDate" required>
+      <label>Service time</label>
+      <input type="time" id="bookingTime" required>
+      <label>Describe your problem</label>
+      <textarea id="problem" placeholder="Example: The kitchen tap is leaking"></textarea>
+      <button type="submit" class="submit-btn">Confirm Booking</button>
+      <p id="bookingMessage" class="message"></p>
+    </form>
+  </main>
+
+  <script src="../js/booking.js"></script>
+</body>
+</html>

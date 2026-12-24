@@ -1,0 +1,15 @@
+/* Provider dashboard design */
+.provider-box { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+.profile-form { background: #fff; border: 1px solid #e5e7f0; border-radius: 16px; padding: 24px; margin-bottom: 28px; }
+.profile-form label { display: block; margin: 14px 0 6px; font-weight: bold; font-size: 14px; }
+.profile-form input, .profile-form select { width: 100%; padding: 12px; border: 2px solid #d9dcea; border-radius: 10px; font-size: 15px; box-sizing: border-box; }
+.submit-btn { width: 100%; margin-top: 20px; background: #5b3df5; color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+.message { text-align: center; font-weight: bold; }
+.booking-card { background: #fff; border: 1px solid #e5e7f0; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+.booking-card h3 { margin-top: 0; }
+.accept-btn { background: #1a9e54; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; margin-right: 8px; }
+.reject-btn { background: #d93b3b; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+@media (max-width: 600px) {
+  .provider-box { margin: 16px auto; }
+  .profile-form, .booking-card { padding: 16px; }
+}
