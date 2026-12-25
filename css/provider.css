@@ -1,15 +1,224 @@
 /* Provider dashboard design */
-.provider-box { max-width: 760px; margin: 32px auto; padding: 0 16px; }
-.profile-form { background: #fff; border: 1px solid #e5e7f0; border-radius: 16px; padding: 24px; margin-bottom: 28px; }
+
+.provider-box { 
+  
+  max-width: 760px; margin: 32px auto; padding: 0 16px; }
+
+.provider-page .provider-box { max-width: 900px; }
+
+.header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.my-profile-btn {
+  background: #fff;
+  color: #5b3df5;
+  border: 2px solid #5b3df5;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.provider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.provider-head h2 { margin: 0 0 6px; }
+
+.provider-head p { margin: 0; color: #5a6070; }
+
+.bookings-title { font-size: 28px; margin: 22px 0 16px; }
+
+.booking-card {
+  background: #fff;
+  border: 1px solid #e5e7f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.booking-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.booking-card h3 { margin-top: 0; font-size: 22px; }
+
+.status-tag {
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-pending { background: #fff3d6; color: #8a5a00; }
+.status-accepted { background: #e7efff; color: #315fc4; }
+.status-completed, .status-live { background: #e9f7ef; color: #147a3d; }
+.status-rejected, .status-cancelled { background: #fde8e8; color: #b42318; }
+
+.accept-btn {
+  background: #1a9e54;
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.reject-btn {
+  background: #d93b3b;
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Profile popup */
+.profile-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 22, 35, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.profile-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-card-head h3 { margin: 0; font-size: 22px; }
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #5a6070;
+}
+
 .profile-form label { display: block; margin: 14px 0 6px; font-weight: bold; font-size: 14px; }
-.profile-form input, .profile-form select { width: 100%; padding: 12px; border: 2px solid #d9dcea; border-radius: 10px; font-size: 15px; box-sizing: border-box; }
-.submit-btn { width: 100%; margin-top: 20px; background: #5b3df5; color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+
+.profile-form input, .profile-form select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #d9dcea;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: #5b3df5;
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.edit-profile-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: #fff;
+  color: #5b3df5;
+  border: 2px solid #5b3df5;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: #fff;
+  color: #5a6070;
+  border: 2px solid #d9dcea;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
 .message { text-align: center; font-weight: bold; }
-.booking-card { background: #fff; border: 1px solid #e5e7f0; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-.booking-card h3 { margin-top: 0; }
-.accept-btn { background: #1a9e54; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; margin-right: 8px; }
-.reject-btn { background: #d93b3b; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+
 @media (max-width: 600px) {
   .provider-box { margin: 16px auto; }
-  .profile-form, .booking-card { padding: 16px; }
+  .booking-card, .profile-card { padding: 18px; }
+  .bookings-title { font-size: 24px; }
+  .my-profile-btn { padding: 8px 12px; }
+}
+
+/* Customer rating and review form */
+.booking-card label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: bold;
+}
+
+.booking-card select {
+  width: 100%;
+  max-width: 360px;
+  padding: 12px;
+  border: 2px solid #d9dcea;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.booking-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  margin: 14px 0;
+  padding: 12px;
+  border: 2px solid #d9dcea;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.booking-card .accept-btn,
+.booking-card .reject-btn {
+  margin-top: 4px;
 }

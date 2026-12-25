@@ -19,7 +19,15 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   localStorage.removeItem("fixkaroUser");
   window.location.href = "login.html";
 });
-
+// Show the time with AM or PM, for example 8:00 PM
+function friendlyTime(time) {
+  if (!time) return "";
+  const parts = time.slice(0, 5).split(":");
+  let hour = Number(parts[0]);
+  const period = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return hour + ":" + parts[1] + " " + period;
+}
 // Show one tab at a time
 function showTab(tab) {
   currentTab = tab;
@@ -113,7 +121,7 @@ async function loadAdmin() {
             <h3>${booking.service_name} — ₹${booking.price}</h3>
             <p><strong>Customer:</strong> ${booking.customer_name} (${booking.mobile})</p>
             <p><strong>Provider:</strong> ${booking.provider_name || "Not assigned yet"}</p>
-            <p><strong>When:</strong> ${date} at ${booking.booking_time}</p>
+            <p><strong>When:</strong> ${date} at ${friendlyTime(booking.booking_time)}</p>
             <p><strong>Status:</strong> ${booking.status}</p>
           </div>`;
       }).join("");

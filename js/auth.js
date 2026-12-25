@@ -91,7 +91,12 @@ if (loginForm) {
       // Providers go to their dashboard, others go to the home page
 // Each role goes to its own page after login
 setTimeout(() => {
-  if (data.user.role === "provider") {
+  const afterLogin = sessionStorage.getItem("fixkaroAfterLogin");
+  sessionStorage.removeItem("fixkaroAfterLogin");
+
+  if (data.user.role === "customer" && afterLogin) {
+    window.location.href = afterLogin;
+  } else if (data.user.role === "provider") {
     window.location.href = "provider.html";
   } else if (data.user.role === "admin") {
     window.location.href = "admin.html";

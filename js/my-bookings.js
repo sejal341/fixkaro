@@ -16,6 +16,16 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   window.location.href = "login.html";
 });
 
+// Show the time with AM or PM, for example 2:00 PM
+function friendlyTime(time) {
+  if (!time) return "";
+  const parts = time.slice(0, 5).split(":");
+  let hour = Number(parts[0]);
+  const period = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return hour + ":" + parts[1] + " " + period;
+}
+
 // Load the customer bookings from the backend
 async function loadMyBookings() {
   bookingsBox.innerHTML = "<p>Loading your bookings...</p>";
@@ -56,7 +66,7 @@ async function loadMyBookings() {
       return `
         <div class="booking-card">
           <h3>${booking.service_name} — ₹${booking.price}</h3>
-          <p><strong>When:</strong> ${date} at ${booking.booking_time}</p>
+          <p><strong>When:</strong> ${date} at ${friendlyTime(booking.booking_time)}</p>
           <p><strong>Problem:</strong> ${booking.problem || "Not described"}</p>
           <p><strong>Provider:</strong> ${booking.provider_name || "Not assigned yet"}</p>
           <p><strong>Status:</strong> ${booking.status}</p>

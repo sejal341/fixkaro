@@ -161,6 +161,25 @@ app.post("/api/bookings", checkLogin, async (req, res) => {
   if (!service || !providerId || !name || !mobile || !address || !date || !time) {
     return res.status(400).json({ message: "Please fill all the booking details." });
   }
+  // Check the mobile number: Indian 10-digit number starting with 6, 7, 8 or 9
+let cleanMobile = String(mobile).replace(/[\s-]/g, "");
+
+if (cleanMobile.startsWith("+91")) {
+  cleanMobile = cleanMobile.slice(3);
+} else if (cleanMobile.length === 12 && cleanMobile.startsWith("91")) {
+  cleanMobile = cleanMobile.slice(2);
+}
+
+if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
+  return res.status(400).json({ message: "Please enter a valid 10-digit mobile number." });
+}
+
+// Check the booking date and time are not in the past (India time)
+const bookingDateTime = new Date(date + "T" + String(time).slice(0, 5) + ":00+05:30");
+
+if (isNaN(bookingDateTime.getTime()) || bookingDateTime <= new Date()) {
+  return res.status(400).json({ message: "Please choose a future date and time." });
+}
 
   try {
     const providerResult = await pool.query(
@@ -181,7 +200,7 @@ app.post("/api/bookings", checkLogin, async (req, res) => {
         (customer_id, provider_id, service_name, price, customer_name, mobile, address, booking_date, booking_time, problem)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING id, service_name, booking_date, booking_time, status`,
-      [req.user.id, provider.id, service, provider.price, name, mobile, address, date, time, problem || ""]
+      [req.user.id, provider.id, service, provider.price, name, cleanMobile, address, date, time, problem || ""]
     );
 
     res.status(201).json({
@@ -237,7 +256,7 @@ app.get("/api/provider/bookings", checkLogin, async (req, res) => {
               booking_date, booking_time, problem, status
        FROM bookings
        WHERE provider_id = $1
-       ORDER BY booking_date, booking_time`,
+       ORDER BY created_at DESC, id DESC`,
       [req.user.id]
     );
 
@@ -309,7 +328,7 @@ app.get("/api/my-bookings", checkLogin, async (req, res) => {
        LEFT JOIN users u ON u.id = b.provider_id
        LEFT JOIN reviews r ON r.booking_id = b.id
        WHERE b.customer_id = $1
-       ORDER BY b.booking_date DESC, b.booking_time DESC`,
+       ORDER BY b.created_at DESC, b.id DESC`,
       [req.user.id]
     );
 

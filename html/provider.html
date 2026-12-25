@@ -7,40 +7,69 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/provider.css">
 </head>
-<body>
+<body class="provider-page">
   <header>
     <a href="../index.html" class="logo">FixKaro</a>
-    <button id="logoutBtn" class="login-btn">Logout</button>
+    <div class="header-actions">
+      <button id="myProfileBtn" class="my-profile-btn">My Profile</button>
+      <button id="logoutBtn" class="login-btn">Logout</button>
+    </div>
   </header>
 
   <main class="provider-box">
-    <h2>Welcome, <span id="providerName"></span></h2>
-    <p>Set your service and manage your bookings.</p>
+    <div class="provider-head">
+      <div>
+        <h2>Welcome, <span id="providerName"></span></h2>
+        <p id="profileSummary">Loading your profile...</p>
+      </div>
+      <span id="profileStatus" class="status-tag status-pending">Loading</span>
+    </div>
 
-    <form id="profileForm" class="profile-form">
-      <label>Your service</label>
-      <select id="providerService" required>
-        <option value="">Choose a service</option>
-        <option value="Electrician">Electrician</option>
-        <option value="Plumber">Plumber</option>
-        <option value="AC Repair">AC Repair</option>
-        <option value="Carpenter">Carpenter</option>
-        <option value="Painter">Painter</option>
-        <option value="Home Cleaning">Home Cleaning</option>
-      </select>
-
-      <label>Your starting price (₹)</label>
-      <input type="number" id="providerPrice" placeholder="Example: 399" required>
-      <label>Available from</label>
-<input type="time" id="providerAvailableFrom" required>
-
-      <button type="submit" class="submit-btn">Save Profile</button>
-      <p id="providerMessage" class="message"></p>
-    </form>
-
-    <h3>Your Bookings</h3>
-    <div id="bookingsList"></div>
+    <section class="bookings-panel">
+      <h3 class="bookings-title">Your Bookings</h3>
+      <p id="dashboardMessage" class="message"></p>
+      <div id="bookingsList"></div>
+    </section>
   </main>
+
+  <div id="profileModal" class="profile-modal hidden">
+    <div class="profile-card">
+      <div class="profile-card-head">
+        <h3>My Profile</h3>
+        <button id="closeProfileBtn" class="close-btn" aria-label="Close">×</button>
+      </div>
+
+      <div id="profileDetails">
+        <p>Loading profile...</p>
+      </div>
+
+      <button id="editProfileBtn" class="edit-profile-btn">Edit Profile</button>
+
+      <form id="profileForm" class="profile-form hidden">
+        <label>Your service</label>
+        <select id="providerService" required>
+          <option value="">Choose a service</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber">Plumber</option>
+          <option value="AC Repair">AC Repair</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="Painter">Painter</option>
+          <option value="Home Cleaning">Home Cleaning</option>
+        </select>
+
+        <label>Your starting price (₹)</label>
+        <input type="number" id="providerPrice" placeholder="Example: 399" required>
+
+        <label>Available from</label>
+        <input type="time" id="providerAvailableFrom" required>
+
+        <button type="submit" class="submit-btn">Save Profile</button>
+        <button type="button" id="cancelProfileBtn" class="cancel-btn">Cancel</button>
+
+        <p id="profileMessage" class="message"></p>
+      </form>
+    </div>
+  </div>
 
   <script src="../js/provider.js"></script>
 </body>

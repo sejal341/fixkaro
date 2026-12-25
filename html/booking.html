@@ -30,7 +30,38 @@
       <label>Service date</label>
       <input type="date" id="bookingDate" required>
       <label>Service time</label>
-      <input type="time" id="bookingTime" required>
+<div class="time-row">
+  <select id="bookingHour" required>
+    <option value="">Hour</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
+    <option value="11">11</option>
+    <option value="12">12</option>
+  </select>
+
+  <select id="bookingMinute" required>
+    <option value="">Minute</option>
+    <option value="00">00</option>
+    <option value="15">15</option>
+    <option value="30">30</option>
+    <option value="45">45</option>
+  </select>
+
+  <select id="bookingPeriod" required>
+    <option value="">AM/PM</option>
+    <option value="AM">AM</option>
+    <option value="PM">PM</option>
+  </select>
+</div>
+
       <label>Describe your problem</label>
       <textarea id="problem" placeholder="Example: The kitchen tap is leaking"></textarea>
       <button type="submit" class="submit-btn">Confirm Booking</button>
