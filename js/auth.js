@@ -91,18 +91,29 @@ if (loginForm) {
       // Providers go to their dashboard, others go to the home page
 // Each role goes to its own page after login
 setTimeout(() => {
+
   const afterLogin = sessionStorage.getItem("fixkaroAfterLogin");
+
   sessionStorage.removeItem("fixkaroAfterLogin");
 
   if (data.user.role === "customer" && afterLogin) {
-    window.location.href = afterLogin;
+
+    window.location.replace(afterLogin);
+
   } else if (data.user.role === "provider") {
-    window.location.href = "provider.html";
+
+    window.location.replace("provider.html");
+
   } else if (data.user.role === "admin") {
-    window.location.href = "admin.html";
+
+    window.location.replace("admin.html");
+
   } else {
-    window.location.href = "../index.html";
+
+    window.location.replace("../index.html");
+
   }
+
 }, 1000);
     } catch (error) {
       message.textContent = "Could not connect to the server. Please try again.";

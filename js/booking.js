@@ -128,9 +128,17 @@ if (isNaN(bookingDateTime.getTime()) || bookingDateTime <= new Date()) {
       return;
     }
 
-    message.textContent = `Thank you, ${name}! Your ${service} booking with ${providerName} is confirmed for ${date} at ${displayTime}.`;
-    message.style.color = "green";
-    document.getElementById("bookingForm").reset();
+    message.textContent = `Thank you, ${name}! Your ${service} booking with ${providerName} is confirmed for ${date} at ${displayTime}. Taking you to the home page...`;
+
+message.style.color = "green";
+
+document.getElementById("bookingForm").reset();
+
+setTimeout(() => {
+
+  window.location.replace("../index.html");
+
+}, 2500);
   } catch (error) {
     message.textContent = "Could not connect to the server. Please try again.";
     message.style.color = "red";
